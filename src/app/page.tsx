@@ -146,7 +146,7 @@ export default function Home() {
                 prototyped new ViT assignment which used transformers for generative image captioning
               </li>
               <li>
-                created and introduced Beras: a manual reimplementation of Tensorflow & PyTorch auto-differentiation tools for deep, gradient optimization models
+                created and introduced Beras (<HyperLink text="check it out here!" href="https://github.com/joobumjin/autograd_engine"/>): a manual reimplementation of Tensorflow & PyTorch auto-differentiation tools for deep, gradient optimization models
               </li>
               <li>
                 helped students on topics including language modeling, transformers, GANs, and more
@@ -214,6 +214,57 @@ export default function Home() {
         <span className={styles.sub}>
           A fast, action-conditioned novel-view generator for pre-existing videos, exploring extensions of 4D Gaussian Splats (4DGS). 
           Designed to generalize 4D Gaussians beyond a single reference video, YogaSplat demonstrates the capability for 4DGS models to encode multiple actions for a single target subject without the need to retrain distinct models.
+        </span>
+      </ProjTile>
+
+      <ProjTile
+        name="Training Parallelism"
+        ext={<Stack direction={{ xs: 'column', sm: 'row' }} alignItems={{xs: "center", sm: "end"}} spacing={0}>
+                <GithubProjLink href="https://github.com/joobumjin/training_parallelism"/>
+             </Stack>}
+        skills = {["PyTorch", "torch.distributed", "torch.multiprocessing", "NCCL"]}
+      >
+        <span className={styles.sub}>
+          A manual rebuild of techniques for parallelism in model training using torch multiprocessing, with a deep dive into:
+
+          <ul>
+            <li>Distributed Data Parallel (DDP)</li>
+            <li>FSDP (Fully Sharded Data Parallel)</li>
+            <li>Model Parallel</li>
+            <li>Pipeline Parallel</li>
+          </ul>
+          <br/>
+
+          Everything is built using torch.multiprocessing and NCCL ops in torch.distributed
+        </span>
+      </ProjTile>
+
+      <ProjTile
+        name="Vector DB Indexing"
+        ext={<Stack direction={{ xs: 'column', sm: 'row' }} alignItems={{xs: "center", sm: "end"}} spacing={0}>
+                <GithubProjLink href="https://github.com/joobumjin/vector_db"/>
+             </Stack>}
+        skills = {["NumPy", "FAISS-CPU", "matplotlib", "scikit-learn"]}
+      >
+        <span className={styles.sub}>
+          Experimentation with vector dabase indexing techniques, and observing their impact on performance and memory footprints.
+
+          I implemented
+
+          <ul>
+            <li>a flat index</li>
+            <li>an inverse file (IVF) index</li>
+            <li>a product quantized (PQ) index</li>
+            <li>IVF + PQ index</li>
+          </ul>
+          FAISS implementations were used as benchmarks. <br /> <br />
+
+          I also add some performance oriented bells and whistles including
+          <ul>
+            <li>lots of NumPy matrix optimization and some complicated array indexing approaches</li>
+            <li>reranking with 4x overretrieval in IVF+PQ</li>
+            <li>partitioning before sorting to avoid needlessly sorting bad matches</li>
+          </ul>
         </span>
       </ProjTile>
 
