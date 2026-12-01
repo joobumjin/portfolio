@@ -146,7 +146,7 @@ export default function Home() {
                 prototyped new ViT assignment which used transformers for generative image captioning
               </li>
               <li>
-                created and introduced Beras (<HyperLink text="check it out here!" href="https://github.com/joobumjin/autograd_engine"/>): a manual reimplementation of Tensorflow & PyTorch auto-differentiation tools for deep, gradient optimization models
+                created and introduced Beras (shoot me an email if you want to take a look!): a manual reimplementation of Tensorflow & PyTorch auto-differentiation tools for deep, gradient optimization models
               </li>
               <li>
                 helped students on topics including language modeling, transformers, GANs, and more
