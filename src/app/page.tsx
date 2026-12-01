@@ -109,7 +109,7 @@ export default function Home() {
         >
           <span className={styles.sub}>
             <span>
-              <h4>Graduate Deep Learning</h4> <p>(Sept 2025 - )</p>
+              <h4>Graduate Deep Learning</h4> <p>(Sept 2025 - May 2026)</p>
             </span>
             <ul>
               <li>
