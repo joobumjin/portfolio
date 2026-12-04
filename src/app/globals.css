@@ -45,7 +45,7 @@
   --card-border-rgb: 131, 134, 135;
 
   overscroll-behavior: none;
-  overflow-x: clip;
+  /* overflow-x: clip; */
 }
 
 @media (prefers-color-scheme: dark) {

@@ -114,6 +114,25 @@ export default function Sidebar({
     };
   }, [sections]);
 
+  const [animateClose, setAnimateClose] = useState(false);
+
+  // Enable delayed close animation once opened, reset when resizing back to desktop
+  useEffect(() => {
+    if (mobileOpen) setAnimateClose(true);
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 1300px)');
+    const onChange = (e: MediaQueryListEvent) => {
+      if (!e.matches) {
+        setMobileOpen(false);
+        setAnimateClose(false);
+      }
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   // Close mobile drawer on Escape
   useEffect(() => {
     if (!mobileOpen) return;
@@ -239,8 +258,8 @@ export default function Sidebar({
         aria-label="Section navigation"
         onClick={handleSidebarClick}
         className={`${styles.sidebar} ${isVisible ? styles.visible : ''} ${
-          mobileOpen ? styles.open : ''
-        }`}
+          animateClose ? styles.animateClose : ''
+        } ${mobileOpen ? styles.open : ''}`}
       >
         <nav>
           {navContent}
