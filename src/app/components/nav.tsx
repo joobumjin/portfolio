@@ -46,7 +46,7 @@ export default function Sidebar({
       }
 
       const { top } = target.getBoundingClientRect();
-      const visible = top <= window.innerHeight * 0.6;
+      const visible = top <= window.innerHeight * 0.45;
       setIsVisible(visible);
       if (!visible) setMobileOpen(false);
     };
