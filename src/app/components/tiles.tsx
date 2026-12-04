@@ -24,6 +24,7 @@ function SkillBox({
 
 function ExpTile({
   org,
+  id,
   link,
   loc,
   position,
@@ -32,6 +33,7 @@ function ExpTile({
   children,
 }: Readonly<{
   org: string;
+  id: string;
   link: string;
   loc: string;
   position: string;
@@ -43,7 +45,7 @@ function ExpTile({
     <span className={tileStyles.tile}>
       <Stack direction={{md: 'column', lg: 'row'}} justifyContent={{md: "space-between"}}>
         <span className={tileStyles.title}>
-          <h2>
+          <h2 id={id}>
             <HyperLink 
               text={org}
               href={link}
@@ -68,11 +70,13 @@ function ExpTile({
 
 function ProjTile({
   name,
+  id,
   ext,
   skills,
   children,
 }: Readonly<{
   name: string;
+  id: string;
   ext: React.ReactNode;
   skills: string[];
   children: React.ReactNode;
@@ -81,7 +85,7 @@ function ProjTile({
     <span className={tileStyles.tile}>
       <Stack direction={{sm: 'column', md: 'row'}} alignItems="center" justifyContent={{md: "space-between"}}>
         <span className={tileStyles.title}>
-            <h2>{name}</h2>
+            <h2 id={id}>{name}</h2>
         </span>
         
         <span className={tileStyles.info}>

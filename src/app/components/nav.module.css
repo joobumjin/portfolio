@@ -1,0 +1,310 @@
+.sidebar {
+  position: fixed;
+  top: 50%;
+  left: min(2vw, 5rem);
+  transform: translateY(-50%);
+  z-index: 30;
+  width: fit-content;
+  min-width: 5rem;
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+  padding: 1rem 0.75rem 1rem 0.75rem;
+
+  font-family: var(--font-opensans);
+  color: rgb(var(--foreground-rgb));
+  border-radius: var(--border-radius);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.sidebar.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.title {
+  margin: 0 0 0.85rem;
+  padding-left: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--foreground-rgb));
+  opacity: 0.7;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid rgba(var(--callout-border-rgb), 0.35);
+  width: 100%;
+  /* padding-right: 2rem; */
+}
+
+.subListWrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-left: -1px;
+  opacity: 0;
+  transition: grid-template-rows 0.25s ease, opacity 0.2s ease;
+  width: 100%
+}
+
+.subListWrapper.subListOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.subList {
+  overflow: hidden;
+  border-left: none;
+}
+
+.subItem .link {
+  margin-left: 0;
+}
+
+.item,
+.subItem {
+  margin: 0;
+  width: fit-content;
+}
+
+.link {
+  display: block;
+  padding: 0.45rem 0.75rem 0.45rem 0.75rem;
+  margin-left: -1px;
+  border-left: 2px solid transparent;
+  border-radius: 0 calc(var(--border-radius) * 0.5) calc(var(--border-radius) * 0.5) 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: rgb(var(--foreground-rgb));
+  opacity: 0.75;
+  text-decoration: none;
+  transition: opacity 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.subItem .link {
+  padding-left: 1.4rem;
+  font-size: 0.85rem;
+}
+
+.link:hover {
+  opacity: 1;
+  background: rgba(var(--card-rgb), 0.18);
+}
+
+.active {
+  opacity: 1;
+  font-weight: 600;
+  background: rgba(var(--card-rgb), 0.28);
+  border-left-color: rgb(var(--foreground-rgb));
+}
+
+/* Mobile drawer */
+.mobileToggle {
+  display: none;
+}
+
+.backdrop {
+  display: none;
+  /* background:
+    linear-gradient(100deg, transparent 50%, rgb(var(--background-right-edge))),
+    linear-gradient(40deg, rgb(var(--background-left-edge)), 50%, rgb(var(--background-center)));
+  background-size: 200% 200%;
+  background-position: right -1rem top -1rem;
+  background-attachment: fixed; */
+}
+
+.sectionRow {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.sectionRow .link {
+  flex: 1;
+}
+
+.subToggle {
+  display: none;
+}
+
+@media (max-width: 1300px) {
+  .mobileToggle,
+  .sidebar,
+  .backdrop {
+    --mobile-toggle-height: 3.25rem;
+  }
+
+  .list {
+    width: 25%;
+    min-width: fit-content;
+    .list {
+      min-width: fit-content;
+    }
+  }
+
+  .mobileToggle {
+    display: inline-flex;
+    position: fixed;
+    justify-content: center;
+    align-items: center;
+    
+    width: 100vw;
+    height: var(--mobile-toggle-height);
+    top: 0;
+    right: 0;
+    left: auto;
+    z-index: 50;
+
+    font-family: var(--font-opensans);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: rgb(var(--foreground-rgb));  
+    padding: 0.6rem 1.1rem;
+
+    background-color: rgba(211, 211, 211, 0);
+
+    border: 1px solid rgba(var(--callout-border-rgb), 0.45);
+    box-shadow: inset 0 -10px 10px -10px rgba(255, 255, 255, .5);
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+
+    overflow: hidden;
+  }
+
+  .mobileToggle.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+
+    width: 100%;
+    height: 100%;
+    top: var(--mobile-toggle-height);
+    z-index: 39;
+
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    /* Fades out in sync with .sidebar (0.5s delay, 0.35s duration) */
+    transition: opacity 0.35s ease 0.5s, visibility 0s linear .85s;
+  }
+  
+  .backdrop.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    
+    transition: visibility 0.2s linear 0s;
+  }
+
+  .sidebar {
+    top: var(--mobile-toggle-height);
+    bottom: 0;
+    left: auto;
+    right: 0;
+    z-index: 40;
+    width: 100vw;
+    max-height: 100%;
+    padding: 1.5rem 15%;
+    border-radius: var(--border-radius) 0 0 var(--border-radius) ;
+    border-right: none;
+    
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.3);
+    transform: translateY(calc(-100% - var(--mobile-toggle-height)));
+    transition: transform 0s ease 0s;
+  }
+
+  /* Delayed close animation only when closing an opened mobile drawer */
+  .sidebar.animateClose {
+    transition: transform 0.35s ease 0.5s;
+  }
+
+  .sidebar.open {
+    transform: translateY(var(--mobile-toggle-height));
+  }
+
+  /* 2. Section list collapses upward SECOND on close (0.25s delay) */
+  .sidebar nav {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.25s ease 0.25s, opacity 0.2s ease 0.25s;
+  }
+
+  .sidebar nav > .list {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  /* 1. Any open sublist collapses upward FIRST on close (0s delay) */
+  .sidebar .subListWrapper {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.25s ease 0s, opacity 0.2s ease 0s;
+  }
+
+  /* --- Open sequence (reverse order) --- */
+  .sidebar.open {
+    transform: translateY(0);
+    transition: transform 0.35s ease 0s;
+  }
+
+  .sidebar.open nav {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition: grid-template-rows 0.25s ease 0.2s, opacity 0.2s ease 0.2s;
+  }
+
+  .sidebar.open .subListWrapper {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition: grid-template-rows 0.25s ease 0.45s, opacity 0.2s ease 0.4s;
+  }
+
+  .item,
+  .subItem {
+    margin: 0;
+    width: 100%;
+  }
+
+  .link {
+    font-size: 1.5rem;
+  }
+
+  .subItem .link {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .sidebar {
+    /* background: rgba(var(--callout-rgb), 0.55); */
+    border-color: rgba(var(--callout-border-rgb), 0.35);
+  }
+
+  .mobileToggle {
+    border-color: rgba(var(--callout-border-rgb), 0.45);
+  }
+}

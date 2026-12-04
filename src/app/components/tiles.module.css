@@ -35,6 +35,10 @@
     filter: blur(1px) drop-shadow(10px 4px 6px black) brightness(115%);
 }
 
+.tile .title h2 {
+    scroll-margin-top: 5rem; 
+}
+
 .tile .split {
     width: 100%;
     display: flex;
@@ -161,5 +165,11 @@
     .tile {
         min-width: 0;
         width: 100%
+    }
+}
+
+@media (max-width: 1300px) {
+    .tile .title h2 {
+        scroll-margin-top: 9rem; 
     }
 }
