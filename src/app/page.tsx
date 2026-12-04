@@ -8,13 +8,41 @@ import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import {ExpTile, ProjTile, HyperLink, IconHyperLink,  
   GithubProjLink, ReportLink, DriveLink} from './components/tiles'
+import Sidebar from './components/nav';
 
 export default function Home() {
   return (
     <main className={styles.main}>
-      {/* <div className={styles.description}>
-        <p>Bumjin Joo</p>
-      </div> */}
+      <Sidebar 
+        sections={[
+          { id: '', label: 'intro', subs: [] },
+          { id: 'experience', label: 'experience', 
+            subs: [
+              { id: 'radai', label: 'rad ai' },
+              { id: 'kl', label: 'kl' },
+              { id: 'ta', label: 'brown cs' },
+              { id: 'singh', label: 'singh lab' },
+              { id: 'mahmood', label: 'mahmood lab' },
+            ]
+          },
+          { id: 'projects', label: 'projects', 
+            subs: [
+              { id: 'graph', label: 'graph sc' },
+              { id: 'splat', label: 'yoga splat' },
+              { id: 'train', label: 'train parallel' },
+              { id: 'db', label: 'vector db' },
+              { id: 'mae', label: 'mae fine tune' },
+              { id: 'imtex', label: 'imtex' },
+              { id: 'bertqa', label: 'bertqa' },
+            ] 
+          },
+          { id: 'community', label: 'community', 
+            subs: [
+              { id: 'daebak', label: 'daebak' },
+            ] 
+          },
+        ]}
+      />
 
       <div className={styles.center}>
         <Stack direction = 'column'
@@ -31,9 +59,9 @@ export default function Home() {
           <div className={styles.desc}>
             <p>
               {`
-                I'm a Machine Learning Engineer working towards an MSc in ML/AI @ Brown CS. 
+                I'm a Machine Learning Engineer finishing up an MSc in ML/AI @ Brown CS. 
                 I love learning about how machines... learn!
-                While I'm not engineering, you can usually find me in the dance studio with my team.
+                Take a peek below to see my work in multimodal learning, compute performance optimization, and more 👀
               `}
             </p>
           </div>
@@ -64,9 +92,10 @@ export default function Home() {
         </Stack>
       </div>
 
-      <h1 className={styles.sectionHeader}>experience</h1>
+      <h1 className={styles.sectionHeader} id="experience">experience</h1>
         <ExpTile 
           org="Radiology AI Lab - RI Hospital"
+          id="radai"
           link="https://sites.brown.edu/airadiology/"
           loc="Providence, RI"
           position="Student Researcher"
@@ -84,6 +113,7 @@ export default function Home() {
 
         <ExpTile 
           org="KL Convergence"
+          id="kl"
           link="https://www.klconvergence.com/"
           loc="Remote"
           position="Machine Learning Engineer"
@@ -101,6 +131,7 @@ export default function Home() {
 
         <ExpTile 
           org="Brown CS "
+          id="ta"
           link="https://cs.brown.edu/"
           loc="Providence, RI"
           position="Course Dev, Teaching Assistant"
@@ -160,6 +191,7 @@ export default function Home() {
 
         <ExpTile 
           org="Singh Lab @ Brown"
+          id="singh"
           link="https://rsinghlab.org/"
           loc="Providence, RI"
           position="Student Researcher"
@@ -175,6 +207,7 @@ export default function Home() {
 
         <ExpTile 
           org="Mahmood Lab"
+          id="mahmood"
           link="https://faisal.ai/"
           loc="Cambridge, MA"
           position="Student Researcher"
@@ -187,9 +220,10 @@ export default function Home() {
           </span>
         </ExpTile>
 
-      <h1 className={styles.sectionHeader}>projects</h1>
+      <h1 className={styles.sectionHeader} id="projects">projects</h1>
       <ProjTile
         name="GraphSC"
+        id="graph"
         ext={<Stack direction={{ xs: 'column', sm: 'row' }} alignItems={{xs: "center", sm: "end"}} spacing={0}>
                 <ReportLink href="https://drive.google.com/file/u/1/d/1-m_HFV6-Dp_7ZMAOASNqEYBrU09KBUT2/view?usp=sharing"/>
                 <GithubProjLink href="https://github.com/joobumjin/GraphSC" />
@@ -205,6 +239,7 @@ export default function Home() {
 
       <ProjTile
         name="YogaSplat"
+        id="splat"
         ext={<Stack direction={{ xs: 'column', sm: 'row' }} alignItems={{xs: "center", sm: "end"}} spacing={0}>
                 <ReportLink href="https://drive.google.com/file/d/15dR2u52O0wm3t0_ctjyrHtfP4D6_ozk1/view?usp=sharing" />
                 <GithubProjLink href="https://github.com/mindy-kim/3d-world-models"/>
@@ -219,6 +254,7 @@ export default function Home() {
 
       <ProjTile
         name="Training Parallelism"
+        id="train"
         ext={<Stack direction={{ xs: 'column', sm: 'row' }} alignItems={{xs: "center", sm: "end"}} spacing={0}>
                 <GithubProjLink href="https://github.com/joobumjin/training_parallelism"/>
              </Stack>}
@@ -241,6 +277,7 @@ export default function Home() {
 
       <ProjTile
         name="Vector DB Indexing"
+        id="db"
         ext={<Stack direction={{ xs: 'column', sm: 'row' }} alignItems={{xs: "center", sm: "end"}} spacing={0}>
                 <GithubProjLink href="https://github.com/joobumjin/vector_db"/>
              </Stack>}
@@ -270,6 +307,7 @@ export default function Home() {
 
       <ProjTile
         name="MAE Fine Tuning"
+        id="mae"
         ext={<Stack direction={{ xs: 'column', sm: 'row' }} alignItems={{xs: "center", sm: "end"}} spacing={0}>
                 <GithubProjLink href="https://github.com/joobumjin/mae_cs2952x"/>
              </Stack>}
@@ -288,6 +326,7 @@ export default function Home() {
 
       <ProjTile
         name="ImTex"
+        id="imtex"
         ext={<Stack direction={{ xs: 'column', sm: 'row' }} alignItems={{xs: "center", sm: "end"}} spacing={0}>
                 <ReportLink href="https://drive.google.com/file/d/16F2uisOPw3CV3Uyaqv39zMeTMSRBynEF/view?usp=sharing"/>
                 <DriveLink href="https://drive.google.com/drive/folders/1k2lMFOw1wFnflUApc26V-A7m1Kk2hrtG?usp=sharing"/>
@@ -304,6 +343,7 @@ export default function Home() {
 
       <ProjTile
         name="BertQA"
+        id="bertqa"
         ext={<Stack direction={{ xs: 'column', sm: 'row' }} alignItems={{xs: "center", sm: "end"}} spacing={0}>
                 <DriveLink href="https://drive.google.com/drive/folders/1k2lMFOw1wFnflUApc26V-A7m1Kk2hrtG?usp=sharing"/>
              </Stack>}
@@ -315,10 +355,11 @@ export default function Home() {
         </span>
       </ProjTile>
 
-      <h1 className={styles.sectionHeader}>community involvement</h1>
+      <h1 className={styles.sectionHeader} id="community">community involvement</h1>
       
       <ProjTile
         name="DAEBAK Dance Team"
+        id="daebak"
         ext={<Stack direction={{ xs: 'column', sm: 'row' }} alignItems={{xs: "center", sm: "end"}} spacing={0}>
                 <a className={styles.button} href="https://drive.google.com/drive/folders/1sDu__-1lZsyLlKTf1YJlNAE49XaZiFq9?usp=sharing" target="_blank">
                   <AddToDriveIcon/> <p>Google Drive Sample</p>

@@ -11,11 +11,17 @@ export default function Footer() {
     return (
         <div className={footerStyles.footer}>
             <Stack direction={{sm: "column", md: "row"}} 
-                    alignItems={{sm: "center", md: "flex-end"}} 
+                    alignItems={{xs: "center", md: "flex-end"}} 
                     justifyContent={{sm: "center", md: "space-between"}}
                     className={footerStyles.inner}
             >
-                <Stack direction="column" alignItems={{sm: "center", md: "flex-start"}}>
+                <Stack 
+                    direction="column" 
+                    alignItems={{xs: "center", md: "flex-start"}}
+                    sx={{ 
+                        textAlign: {xs: "center", md: "left"}
+                    }}
+                >
                     <b>thanks for visiting my portfolio</b>
                     <Stack direction="row" alignItems="center" spacing={1} sx={{marginTop: 1}}>
                         <p>made with </p>

@@ -153,26 +153,8 @@
   }
 }
 
-/* Tablet or Smaller */
-/* @media (min-width: 0px) and (max-width: 1120px) {
-  
-} */
-/* 
-@media (prefers-color-scheme: dark) {
-  .vercelLogo {
-    filter: invert(1);
-  }
-
-  .logo {
-    filter: invert(1) drop-shadow(0 0 0.3rem #ffffff70);
-  }
+@media (max-width: 1300px) {
+    .sectionHeader {
+        scroll-margin-top: 1srem; 
+    }
 }
-
-@keyframes rotate {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
-} */
