@@ -146,13 +146,13 @@ export default function Home() {
             </span>
             <ul>
               <li>
-                utilized GitHub Actions to automatically verify internal code functionality on every update
+                Utilized GitHub Actions to automatically verify internal code functionality on every update
               </li>
               <li>
-                helped students with transformers, autoencoders, diffusion, and more!
+                Helped students with transformers, autoencoders, diffusion, and more!
               </li>
               <li>
-                prototyped future extensions of coursework including lessons into distributed training (DDP, FSDP) and computation parallelization (CUDA, Triton)
+                Prototyped future extensions of coursework including lessons into distributed training (DDP, FSDP) and computation parallelization (CUDA, Triton)
               </li>
             </ul>
           </span>  
@@ -162,8 +162,8 @@ export default function Home() {
               <h4>Computer Vision</h4> <p>(Jan 2025 - May 2025)</p>
             </span>
             <ul>
-              <li> ran extensive unit and system tests on assignments to improve assignment quality for users </li>
-              <li> hosted live debugging and Q&A sessions for conceptual / coding questions during weekly office hours </li>
+              <li> Ran extensive unit and system tests on assignments to improve assignment quality for users </li>
+              <li> Hosted live debugging and Q&A sessions for conceptual / coding questions during weekly office hours </li>
             </ul>
           </span>
 
@@ -173,19 +173,19 @@ export default function Home() {
             </span>
             <ul>
               <li>
-                developed and refined course content (informational documents, labs, coding assignments) for 300+ concurrent students
+                Developed and refined course content (informational documents, labs, coding assignments) for 300+ concurrent students
               </li>
               <li>
-                prototyped new ViT assignment which used transformers for generative image captioning
+                Prototyped new ViT assignment which used transformers for generative image captioning
               </li>
               <li>
-                created and introduced Beras (shoot me an email if you want to take a look!): a manual reimplementation of Tensorflow & PyTorch auto-differentiation tools for deep, gradient optimization models
+                Created and introduced Beras (shoot me an email if you want to take a look!): a manual reimplementation of Tensorflow & PyTorch auto-differentiation tools for deep, gradient optimization models
               </li>
               <li>
-                helped students on topics including language modeling, transformers, GANs, and more
+                Helped students on topics including language modeling, transformers, GANs, and more
               </li>
               <li>
-                mentored student groups through research-style deep learning projects
+                Mentored student groups through research-style deep learning projects
               </li>
             </ul>
           </span>
@@ -375,7 +375,7 @@ export default function Home() {
           </span>
           <ul>
             <li>
-              developed a real-time system of Google Sheets for our Performer Casting List, Performer Practice Availability Aggregation, and Audience Member Ticket Aggregation
+              Developed a real-time system of Google Sheets for our Performer Casting List, Performer Practice Availability Aggregation, and Audience Member Ticket Aggregation
 
               <ul>
                 <li>
