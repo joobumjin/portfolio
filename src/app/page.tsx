@@ -379,7 +379,7 @@ export default function Home() {
 
               <ul>
                 <li>
-                  <b>efficiently and automaticallly aggregated information</b> through spreadsheet manipulation techniques (Sheets Custom Functions, SQL, RegEx)
+                  <b>efficiently and automatically aggregated information</b> through spreadsheet manipulation techniques (Sheets Custom Functions, SQL, RegEx)
                 </li>
 
                 <li>
@@ -387,7 +387,7 @@ export default function Home() {
                 </li>
 
                 <li>
-                  <b>visualized aggregate availability</b> with custom filter rules into easily understood calendars
+                  <b>visualized aggregated availability</b> with custom filter rules into easily understood calendars
                 </li>
 
                 <li>
